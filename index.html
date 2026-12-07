@@ -156,7 +156,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: November 26, 2026 &middot; Effective date: October 30, 2026</p>
+        <p class="updated">Version 1.3.1 (build 3) &middot; Last updated: December 7, 2026 &middot; Effective date: December 7, 2026</p>
       </header>
 
       <div class="summary">
@@ -166,7 +166,7 @@
 
       <section class="card">
         <h2>1. Overview</h2>
-        <p>Pocket LLM Chat (shown as “Pocket LLM” on the Home Screen; formerly LocalLLMClient) is a local-first LLM chat app for iPhone. Model inference — the computation that turns your prompt into a response — runs on your device using Apple MLX.</p>
+        <p>Pocket LLM Chat (displayed as “Pocket LLM”; formerly LocalLLMClient) is a local-first LLM chat app for iPhone (iOS 18 or later) and Apple Silicon Mac (native macOS app, macOS 14 or later). Model inference — the computation that turns your prompt into a response — runs on your device using Apple MLX.</p>
         <p>Your privacy is our top priority. This policy explains what data the app handles, what leaves your device, and what we do with it.</p>
       </section>
 
@@ -212,7 +212,7 @@
           </table>
         </div>
 
-        <p>Downloads may continue after you leave the app, using the operating system's background transfer facility. No other network activity occurs.</p>
+        <p>Downloads run while the app is open; leaving the app may interrupt them. No other network activity occurs.</p>
 
         <h3>What the model host receives</h3>
         <p>Because the app must identify what to download, the request necessarily contains:</p>
@@ -233,7 +233,7 @@
                 <p>Attached photos are read through the system photo picker, so the app never gets access to your photo library, and the image is processed on your device.</p>
 
 <h3>Offline use</h3>
-        <p>After the models you want are downloaded, you can disable network access entirely — for example by turning off Wi-Fi and cellular data, or by putting the device in airplane mode. Chat, tool calling, and history all continue to work.</p>
+        <p>After the models you want are downloaded, you can disable network access entirely — for example by turning off Wi-Fi (or cellular data on iPhone). Chat, tool calling, and history all continue to work.</p>
       </section>
 
       <section class="card">
@@ -286,12 +286,12 @@
               </tr>
               <tr>
                 <td>Downloaded model weights</td>
-                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code></td>
+                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code> (iPhone)<br><code>~/.localllmclient/huggingface/models/{owner}/{repo}/</code> (Mac, inside the app sandbox home)</td>
                 <td>Public model files fetched from the selected host. The models offered here are about 1.0 GB (LFM3 1.7B) and 1.2 GB (Bonsai 2 2B). The app asks the system to exclude this directory from device backups.</td>
               </tr>
               <tr>
                 <td>Diagnostics log</td>
-                <td><code>Documents/diagnostics.log</code></td>
+                <td><code>Documents/diagnostics.log</code> (iPhone)<br><code>~/Library/Application Support/PocketLLM/diagnostics.log</code> (Mac, inside the app container)</td>
                 <td>A capped file (512&nbsp;KB, then rotated) of timing and memory metrics, the active model identifier, and thermal state, used to diagnose app termination and streaming performance. It contains <strong>no prompt or response text</strong> and stays on your device unless you choose to share it. The app asks the system to exclude this file from device backups.</td>
               </tr>
               <tr>
@@ -319,11 +319,12 @@
         <h2 id="shared-en">5.1 Shared Container With a Companion App</h2>
 
           <p>Pocket LLM Chat can work with a companion app from the same developer, installed separately on the same iPhone. The feature is optional and is used only when you trigger it. It relies on an App Group container (<code>group.com.vega.personalassistant</code>) that only these two apps can read.</p>
+          <p>The hand-off is iPhone-only: the macOS app has no App Group access, so it does not exchange requests or notes with a companion app on the same device. <code>pocketllm://compose</code> still pre-fills the composer on Mac.</p>
           <ul>
-            <li><strong>Answering a one-off request.</strong> The companion app writes a request as JSON into that container and opens this app. The reply is generated here, on your device, written to the same container, and the companion app is reopened. The request and the reply are deleted as soon as they are read, and anything left behind is removed within 24 hours.</li>
+            <li><strong>Answering a one-off request.</strong> The companion app writes a request as JSON into that container and opens this app. The reply is generated here, on your device, written to the same container, and the companion app is reopened. The request and the reply are deleted as soon as they are read, and anything left behind is removed within 24 hours. A request may also carry the last few messages of that companion app's conversation (up to three exchanges), so a follow-up question makes sense; they are used for that one reply only, are never added to your chat history here, and are removed together with the request.</li>
             <li><strong>Sending a chat.</strong> <em>Send chat to the companion app</em> copies the current conversation into the container as a note; the companion app imports it and then deletes it.</li>
           </ul>
-          <p>Nothing in the shared container is uploaded, a one-off request is answered without touching your own conversation history, and if you never use either action no file is written there.</p>
+          <p>Nothing in the shared container is uploaded. A one-off request never reads or writes your chat history here: the earlier messages in a request belong to the companion app's conversation and are discarded together with it. If you never use either action, no file is written there.</p>
       </section>
 
 <section class="card">
@@ -385,7 +386,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>Politique de confidentialité</h1>
-        <p class="updated">Dernière mise à jour : 26 novembre 2026 &middot; Date d'entrée en vigueur : 30 octobre 2026</p>
+        <p class="updated">Version 1.3.1 (build 3) &middot; Dernière mise à jour : 7 décembre 2026 &middot; Date d'entrée en vigueur : 7 décembre 2026</p>
       </header>
 
       <div class="summary">
@@ -395,7 +396,7 @@
 
       <section class="card">
         <h2>1. Aperçu</h2>
-        <p>Pocket LLM Chat (affichée sous le nom « Pocket LLM » sur l'écran d'accueil ; anciennement LocalLLMClient) est une application de chat LLM privilégiant le local, pour iPhone. L'inférence des modèles — le calcul qui transforme votre invite en réponse — s'exécute sur votre appareil à l'aide d'Apple MLX.</p>
+        <p>Pocket LLM Chat (affichée sous le nom « Pocket LLM » ; anciennement LocalLLMClient) est une application de chat LLM privilégiant le local, pour iPhone (iOS 18 ou version ultérieure) et pour Mac Apple Silicon (application macOS native, macOS 14 ou version ultérieure). L'inférence des modèles — le calcul qui transforme votre invite en réponse — s'exécute sur votre appareil à l'aide d'Apple MLX.</p>
         <p>Votre confidentialité est notre priorité absolue. Cette politique explique les données que l'application traite, ce qui quitte votre appareil, et ce que nous en faisons.</p>
       </section>
 
@@ -441,7 +442,7 @@
           </table>
         </div>
 
-        <p>Les téléchargements peuvent se poursuivre après avoir quitté l'application, en utilisant le mécanisme de transfert en arrière-plan du système d'exploitation. Aucune autre activité réseau n'a lieu.</p>
+        <p>Les téléchargements se déroulent lorsque l'application est ouverte ; la quitter peut les interrompre. Aucune autre activité réseau n'a lieu.</p>
 
         <h3>Ce que reçoit l'hôte de modèles</h3>
         <p>Comme l'application doit identifier quoi télécharger, la requête contient nécessairement :</p>
@@ -462,7 +463,7 @@
                 <p>Les photos jointes sont lues via le sélecteur de photos du système : l'application n'accède jamais à votre photothèque, et l'image est traitée sur votre appareil.</p>
 
 <h3>Utilisation hors ligne</h3>
-        <p>Une fois les modèles souhaités téléchargés, vous pouvez désactiver entièrement l'accès réseau — par exemple en coupant le Wi-Fi et les données cellulaires, ou en passant en mode avion. La discussion, l'appel d'outils et l'historique continuent de fonctionner.</p>
+        <p>Une fois les modèles souhaités téléchargés, vous pouvez désactiver entièrement l'accès réseau — par exemple en coupant le Wi-Fi (ou les données cellulaires sur iPhone). La discussion, l'appel d'outils et l'historique continuent de fonctionner.</p>
       </section>
 
       <section class="card">
@@ -515,12 +516,12 @@
               </tr>
               <tr>
                 <td>Poids des modèles téléchargés</td>
-                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code></td>
+                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code> (iPhone)<br><code>~/.localllmclient/huggingface/models/{owner}/{repo}/</code> (Mac, dans le home du bac à sable de l’app)</td>
                 <td>Fichiers de modèle publics récupérés depuis l'hôte sélectionné. Les modèles proposés font environ 1,0 Go (LFM3 1.7B) et 1.2 Go (Bonsai 2 2B). L'application demande au système d'exclure ce dossier des sauvegardes de l'appareil.</td>
               </tr>
               <tr>
                 <td>Journal de diagnostic</td>
-                <td><code>Documents/diagnostics.log</code></td>
+                <td><code>Documents/diagnostics.log</code> (iPhone)<br><code>~/Library/Application Support/PocketLLM/diagnostics.log</code> (Mac, dans le conteneur de l’app)</td>
                 <td>Un fichier plafonné (512 Ko, puis réinitialisé) contenant des métriques de temporisation et de mémoire, l'identifiant du modèle actif et l'état thermique, utilisé pour diagnostiquer l'arrêt de l'application et les performances de diffusion. Il ne contient <strong>aucun texte d'invite ou de réponse</strong> et reste sur votre appareil, sauf si vous choisissez de le partager. L'application demande au système d'exclure ce fichier des sauvegardes de l'appareil.</td>
               </tr>
               <tr>
@@ -548,11 +549,12 @@
         <h2 id="shared-fr">5.1 Conteneur partagé avec une app compagnon</h2>
 
           <p>Pocket LLM Chat peut fonctionner avec une app compagnon du même développeur, installée séparément sur le même iPhone. La fonction est facultative et n&rsquo;est utilisée que si vous la déclenchez. Elle repose sur un conteneur de groupe (<code>group.com.vega.personalassistant</code>) que seules ces deux apps peuvent lire.</p>
+          <p>Cette remise est réservée à l&rsquo;iPhone : l&rsquo;application macOS n&rsquo;a pas accès au groupe d&rsquo;apps et n&rsquo;échange donc ni demandes ni notes avec une app compagnon sur le même appareil. Sur Mac, <code>pocketllm://compose</code> préremplit toujours le champ de saisie.</p>
           <ul>
-            <li><strong>Répondre à une demande ponctuelle.</strong> L&rsquo;app compagnon écrit une demande au format JSON dans ce conteneur et ouvre cette app. La réponse est générée ici, sur votre appareil, écrite dans le même conteneur, puis l&rsquo;app compagnon est réouverte. La demande et la réponse sont supprimées dès leur lecture, et tout reste est effacé sous 24&nbsp;heures.</li>
+            <li><strong>Répondre à une demande ponctuelle.</strong> L&rsquo;app compagnon écrit une demande au format JSON dans ce conteneur et ouvre cette app. La réponse est générée ici, sur votre appareil, écrite dans le même conteneur, puis l&rsquo;app compagnon est réouverte. La demande et la réponse sont supprimées dès leur lecture, et tout reste est effacé sous 24&nbsp;heures. Une demande peut aussi contenir les derniers messages de la conversation de cette app compagnon (jusqu&rsquo;à trois échanges), pour qu&rsquo;une question de suivi ait un sens&nbsp;; ils ne servent qu&rsquo;à cette réponse, ne sont jamais ajoutés à votre historique ici et sont supprimés avec la demande.</li>
             <li><strong>Envoyer une conversation.</strong> <em>Send chat to the companion app</em> copie la conversation en cours dans le conteneur sous forme de note&nbsp;; l&rsquo;app compagnon l&rsquo;importe puis la supprime.</li>
           </ul>
-          <p>Rien n&rsquo;est téléversé depuis ce conteneur partagé, une demande ponctuelle est traitée sans toucher à votre historique de conversation, et si vous n&rsquo;utilisez aucune de ces deux actions, aucun fichier n&rsquo;y est écrit.</p>
+          <p>Rien n&rsquo;est téléversé depuis ce conteneur partagé. Une demande ponctuelle ne lit ni n&rsquo;écrit votre historique de conversation&nbsp;: les messages antérieurs qu&rsquo;elle contient appartiennent à la conversation de l&rsquo;app compagnon et sont supprimés avec elle. Si vous n&rsquo;utilisez aucune de ces deux actions, aucun fichier n&rsquo;y est écrit.</p>
       </section>
 
 <section class="card">
@@ -613,7 +615,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>プライバシーポリシー</h1>
-        <p class="updated">最終更新日：2026年11月26日 &middot; 発効日：2026年10月30日</p>
+        <p class="updated">バージョン 1.3.1（build 3）&middot; 最終更新日：2026年12月7日 &middot; 発効日：2026年12月7日</p>
       </header>
 
       <div class="summary">
@@ -623,7 +625,7 @@
 
       <section class="card">
         <h2>1. 概要</h2>
-        <p>Pocket LLM Chat（ホーム画面では「Pocket LLM」と表示。旧称 LocalLLMClient）は、iPhone 向けのローカル優先の LLM チャットアプリです。モデル推論（プロンプトを応答に変換する計算）は、Apple MLX を用いてデバイス上で実行されます。</p>
+        <p>Pocket LLM Chat（「Pocket LLM」として表示。旧称 LocalLLMClient）は、iPhone（iOS 18 以降）と Apple Silicon Mac（macOS 14 以降のネイティブアプリ）向けのローカル優先の LLM チャットアプリです。モデル推論（プロンプトを応答に変換する計算）は、Apple MLX を用いてデバイス上で実行されます。</p>
         <p>お客様のプライバシーを最重要視しています。本ポリシーは、アプリが扱うデータ、デバイスの外に出る情報、および当社がそのデータを取り扱う方法を示します。</p>
       </section>
 
@@ -669,7 +671,7 @@
           </table>
         </div>
 
-        <p>ダウンロードは、アプリを閉じた後も OS のバックグラウンド転送機能を使って続行する場合があります。それ以外のネットワーク通信は行われません。</p>
+        <p>ダウンロードはアプリを開いている間に行われ、アプリを閉じると中断される場合があります。それ以外のネットワーク通信は行われません。</p>
 
         <h3>モデルホストが受け取る情報</h3>
         <p>何を取得するかをアプリが特定する必要があるため、リクエストには次の情報が必ず含まれます。</p>
@@ -690,7 +692,7 @@
                 <p>添付した写真はシステムの写真選択ツールから読み込まれます。アプリが写真ライブラリへのアクセス権を受け取ることはなく、画像はデバイス上で処理されます。</p>
 
 <h3>オフラインでの利用</h3>
-        <p>使用するモデルをダウンロードした後は、ネットワークアクセスを完全に無効にできます（Wi-Fi とモバイル通信を切る、航空機モードにするなど）。チャット、ツール呼び出し、履歴表示はそのまま利用できます。</p>
+        <p>使用するモデルをダウンロードした後は、ネットワークアクセスを完全に無効にできます（Wi-Fi を切る、iPhone ではモバイル通信を切るなど）。チャット、ツール呼び出し、履歴表示はそのまま利用できます。</p>
       </section>
   <section class="card">
         <h2 id="hosts-ja">4. モデルホストと第三者受益者</h2>
@@ -742,12 +744,12 @@
               </tr>
               <tr>
                 <td>ダウンロードしたモデル重み</td>
-                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code></td>
+                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code>（iPhone）<br><code>~/.localllmclient/huggingface/models/{owner}/{repo}/</code>（Mac、アプリのサンドボックス home 内）</td>
                 <td>選択したホストから取得した公開モデルファイルです。提供中のモデルは約 1.0 GB（LFM3 1.7B）と約 1.2 GB（Bonsai 2 2B）です。アプリは、このディレクトリをデバイスのバックアップ対象から除外するようシステムに要求します。</td>
               </tr>
               <tr>
                 <td>診断ログ</td>
-                <td><code>Documents/diagnostics.log</code></td>
+                <td><code>Documents/diagnostics.log</code>（iPhone）<br><code>~/Library/Application Support/PocketLLM/diagnostics.log</code>（Mac、アプリのコンテナ内）</td>
                 <td>タイミングとメモリの指標、使用中のモデル識別子、熱状態をまとめたファイル（上限 512&nbsp;KB、到達したら再作成）。アプリの終了原因とストリーミング性能の診断に使用します。<strong>プロンプトや応答のテキストは含まれません</strong>。あなたが共有を選ばない限り、デバイス上に留まります。アプリは、このファイルをデバイスのバックアップ対象から除外するようシステムに要求します。</td>
               </tr>
               <tr>
@@ -775,11 +777,12 @@
         <h2 id="shared-ja">5.1 配套アプリとの共有コンテナ</h2>
 
           <p>Pocket LLM Chat は、同じ開発者が提供する配套アプリ（同じ iPhone に別途インストール）と連携できます。この機能は任意で、あなたが操作したときだけ使われます。両方のアプリだけが読める App Group コンテナ（<code>group.com.vega.personalassistant</code>）を利用します。</p>
+          <p>この引き継ぎは iPhone のみです。macOS アプリには App Group へのアクセスがないため、同じ端末上のコンパニオンアプリとの間でリクエストやノートをやり取りしません。Mac でも <code>pocketllm://compose</code> は入力欄への事前入力に使えます。</p>
           <ul>
-            <li><strong>単発リクエストへの応答。</strong> 配套アプリが JSON のリクエストをこのコンテナに書き、本アプリを開きます。返答は本アプリが端末上で生成して同じコンテナに書き、配套アプリが再び開かれます。リクエストと返答は読み取られ次第削除され、残ったものも 24 時間以内に削除されます。</li>
+            <li><strong>単発リクエストへの応答。</strong> 配套アプリが JSON のリクエストをこのコンテナに書き、本アプリを開きます。返答は本アプリが端末上で生成して同じコンテナに書き、配套アプリが再び開かれます。リクエストと返答は読み取られ次第削除され、残ったものも 24 時間以内に削除されます。リクエストには、配套アプリ側の会話の直近数件（最大 3 往復）が含まれることがあり、続きの質問が通じるようにします。これらはその 1 回の返答にのみ使われ、本アプリの会話履歴には書き込まれず、リクエストと一緒に削除されます。</li>
             <li><strong>会話の送信。</strong> <em>Send chat to the companion app</em> は現在の会話をノートとしてコンテナにコピーし、配套アプリが取り込んだあとに削除します。</li>
           </ul>
-          <p>共有コンテナの中身はどこにも送信されず、単発リクエストはあなたの会話履歴に触れずに処理されます。どちらの操作も使わなければ、この場所にファイルは書かれません。</p>
+          <p>共有コンテナの中身はどこにも送信されません。単発リクエストが本アプリの会話履歴を読み書きすることはなく、リクエストに含まれる過去のメッセージは配套アプリ側の会話に属するもので、リクエストと一緒に破棄されます。どちらの操作も使わなければ、この場所にファイルは書かれません。</p>
       </section>
 
 <section class="card">
@@ -840,7 +843,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>Datenschutzerklärung</h1>
-        <p class="updated">Zuletzt aktualisiert: 26. November 2026 &middot; Gültig ab: 30. Oktober 2026</p>
+        <p class="updated">Version 1.3.1 (Build 3) &middot; Zuletzt aktualisiert: 7. Dezember 2026 &middot; Gültig ab: 7. Dezember 2026</p>
       </header>
 
       <div class="summary">
@@ -850,7 +853,7 @@
 
       <section class="card">
         <h2>1. Überblick</h2>
-        <p>Pocket LLM Chat (auf dem Home-Bildschirm als „Pocket LLM“ angezeigt; früher LocalLLMClient) ist eine lokal ausgerichtete LLM-Chat-App für das iPhone. Die Modellinferenz – also die Rechnung, die Ihren Prompt in eine Antwort umwandelt – läuft auf Ihrem Gerät mit Apple MLX.</p>
+        <p>Pocket LLM Chat (als „Pocket LLM“ angezeigt; früher LocalLLMClient) ist eine lokal ausgerichtete LLM-Chat-App für das iPhone (iOS 18 oder neuer) und den Apple Silicon Mac (native macOS-App, macOS 14 oder neuer). Die Modellinferenz – also die Rechnung, die Ihren Prompt in eine Antwort umwandelt – läuft auf Ihrem Gerät mit Apple MLX.</p>
         <p>Ihre Privatsphäre hat für uns höchste Priorität. Diese Erklärung beschreibt, welche Daten die App verarbeitet, was Ihr Gerät verlässt und was wir damit tun.</p>
       </section>
 
@@ -896,7 +899,7 @@
           </table>
         </div>
 
-        <p>Downloads können nach dem Verlassen der App über den Hintergrund-Transfermechanismus des Betriebssystems fortgesetzt werden. Weitere Netzwerkaktivität findet nicht statt.</p>
+        <p>Downloads laufen, solange die App geöffnet ist; beim Verlassen der App können sie unterbrochen werden. Weitere Netzwerkaktivität findet nicht statt.</p>
 
         <h3>Was der Modell-Host erhält</h3>
         <p>Da die App bestimmen muss, was heruntergeladen werden soll, enthält die Anfrage zwangsläufig:</p>
@@ -917,7 +920,7 @@
                 <p>Angehängte Fotos werden über die Fotoauswahl des Systems gelesen: Die App erhält keinen Zugriff auf Ihre Fotomediathek, und das Bild wird auf Ihrem Gerät verarbeitet.</p>
 
 <h3>Nutzung ohne Verbindung</h3>
-        <p>Nach dem Herunterladen der gewünschten Modelle können Sie den Netzwerkzugriff vollständig deaktivieren – etwa indem Sie WLAN und Mobilfunk abschalten oder den Flugmodus aktivieren. Chat, Werkzeugaufrufe und Verlauf funktionieren weiterhin.</p>
+        <p>Nach dem Herunterladen der gewünschten Modelle können Sie den Netzwerkzugriff vollständig deaktivieren – etwa indem Sie WLAN (oder auf dem iPhone Mobilfunk) abschalten. Chat, Werkzeugaufrufe und Verlauf funktionieren weiterhin.</p>
       </section>
 
       <section class="card">
@@ -970,12 +973,12 @@
               </tr>
               <tr>
                 <td>Heruntergeladene Modellgewichte</td>
-                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code></td>
+                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code> (iPhone)<br><code>~/.localllmclient/huggingface/models/{owner}/{repo}/</code> (Mac, im Home-Verzeichnis der App-Sandbox)</td>
                 <td>Öffentliche Modelldateien vom ausgewählten Host. Die angebotenen Modelle sind etwa 1,0 GB (LFM3 1.7B) und 1,2 GB (Bonsai 2 2B) groß. Die App bittet das System, dieses Verzeichnis von Gerätesicherungen auszunehmen.</td>
               </tr>
               <tr>
                 <td>Diagnoseprotokoll</td>
-                <td><code>Documents/diagnostics.log</code></td>
+                <td><code>Documents/diagnostics.log</code> (iPhone)<br><code>~/Library/Application Support/PocketLLM/diagnostics.log</code> (Mac, im App-Container)</td>
                 <td>Eine begrenzte Datei (512&nbsp;KB, danach neu begonnen) mit Timing- und Speichermetriken, der Kennung des aktiven Modells und dem Thermalzustand, zur Diagnose von App-Abbrüchen und der Streaming-Leistung. Sie enthält <strong>keinen Prompt- oder Antworttext</strong> und bleibt auf Ihrem Gerät, es sei denn, Sie entscheiden sich, sie zu teilen. Die App fordert das System auf, diese Datei von Gerätesicherungen auszuschließen.</td>
               </tr>
               <tr>
@@ -1003,11 +1006,12 @@
         <h2 id="shared-de">5.1 Gemeinsamer Container mit einer Begleit-App</h2>
 
           <p>Pocket LLM Chat kann mit einer Begleit-App desselben Entwicklers zusammenarbeiten, die separat auf demselben iPhone installiert ist. Die Funktion ist optional und wird nur genutzt, wenn Sie sie auslösen. Sie beruht auf einem App-Group-Container (<code>group.com.vega.personalassistant</code>), den nur diese beiden Apps lesen können.</p>
+          <p>Die Übergabe gibt es nur auf dem iPhone: Die macOS-App hat keinen App-Group-Zugriff und tauscht daher keine Anfragen oder Notizen mit einer Companion-App auf demselben Gerät aus. <code>pocketllm://compose</code> füllt auf dem Mac weiterhin das Eingabefeld vor.</p>
           <ul>
-            <li><strong>Eine einzelne Anfrage beantworten.</strong> Die Begleit-App schreibt eine Anfrage als JSON in diesen Container und öffnet diese App. Die Antwort wird hier auf Ihrem Gerät erzeugt, in denselben Container geschrieben, und die Begleit-App wird erneut geöffnet. Anfrage und Antwort werden gelöscht, sobald sie gelesen sind; Reste werden binnen 24 Stunden entfernt.</li>
+            <li><strong>Eine einzelne Anfrage beantworten.</strong> Die Begleit-App schreibt eine Anfrage als JSON in diesen Container und öffnet diese App. Die Antwort wird hier auf Ihrem Gerät erzeugt, in denselben Container geschrieben, und die Begleit-App wird erneut geöffnet. Anfrage und Antwort werden gelöscht, sobald sie gelesen sind; Reste werden binnen 24 Stunden entfernt. Eine Anfrage kann außerdem die letzten Nachrichten des Gesprächs aus der Begleit-App enthalten (bis zu drei Austausche), damit eine Anschlussfrage verständlich ist; sie gelten nur für diese eine Antwort, werden nie in Ihren Chatverlauf hier übernommen und zusammen mit der Anfrage gelöscht.</li>
             <li><strong>Ein Gespräch senden.</strong> <em>Send chat to the companion app</em> kopiert das aktuelle Gespräch als Notiz in den Container; die Begleit-App importiert sie und löscht sie anschließend.</li>
           </ul>
-          <p>Aus dem gemeinsamen Container wird nichts hochgeladen, eine einzelne Anfrage wird beantwortet, ohne Ihren eigenen Chatverlauf anzutasten, und wenn Sie keine der beiden Aktionen nutzen, wird dort keine Datei geschrieben.</p>
+          <p>Aus dem gemeinsamen Container wird nichts hochgeladen. Eine einzelne Anfrage liest und schreibt Ihren eigenen Chatverlauf nicht: Die mitgesendeten früheren Nachrichten gehören zum Gespräch der Begleit-App und werden mit der Anfrage verworfen. Wenn Sie keine der beiden Aktionen nutzen, wird dort keine Datei geschrieben.</p>
       </section>
 
 <section class="card">
@@ -1068,7 +1072,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>Privacybeleid</h1>
-        <p class="updated">Laatst bijgewerkt: 26 november 2026 &middot; Ingegaan op: 30 oktober 2026</p>
+        <p class="updated">Versie 1.3.1 (build 3) &middot; Laatst bijgewerkt: 7 december 2026 &middot; Ingegaan op: 7 december 2026</p>
       </header>
 
       <div class="summary">
@@ -1078,7 +1082,7 @@
 
       <section class="card">
         <h2>1. Overzicht</h2>
-        <p>Pocket LLM Chat (op het beginscherm weergegeven als “Pocket LLM”; voorheen LocalLLMClient) is een lokaal gerichte LLM-chatapp voor iPhone. De modelinferentie — de berekening die uw prompt omzet in een antwoord — draait op uw apparaat met Apple MLX.</p>
+        <p>Pocket LLM Chat (weergegeven als “Pocket LLM”; voorheen LocalLLMClient) is een lokaal gerichte LLM-chatapp voor iPhone (iOS 18 of later) en Apple Silicon Mac (native macOS-app, macOS 14 of later). De modelinferentie — de berekening die uw prompt omzet in een antwoord — draait op uw apparaat met Apple MLX.</p>
         <p>Uw privacy is onze hoogste prioriteit. Dit beleid legt uit welke gegevens de app verwerkt, wat uw apparaat verlaat en wat wij ermee doen.</p>
       </section>
 
@@ -1124,7 +1128,7 @@
           </table>
         </div>
 
-        <p>Downloads kunnen doorgaan nadat u de app hebt verlaten, via de achtergrondoverdracht van het besturingssysteem. Er vindt geen andere netwerkactiviteit plaats.</p>
+        <p>Downloads verlopen terwijl de app geopend is; als u de app verlaat, kunnen ze worden onderbroken. Er vindt geen andere netwerkactiviteit plaats.</p>
 
         <h3>Wat de modelhost ontvangt</h3>
         <p>Omdat de app moet vaststellen wat er gedownload moet worden, bevat het verzoek noodzakelijk:</p>
@@ -1144,7 +1148,7 @@
                 <p>Bijgevoegde foto's worden gelezen via de systeemfotokiezer: de app krijgt geen toegang tot uw fotobibliotheek en de afbeelding wordt op uw apparaat verwerkt.</p>
 
 <h3>Gebruik zonder verbinding</h3>
-        <p>Nadat de gewenste modellen zijn gedownload, kunt u netwerktoegang volledig uitschakelen — bijvoorbeeld door wifi en mobiele data uit te zetten of de vliegtuigmodus in te schakelen. Chat, toolaanroepen en geschiedenis blijven werken.</p>
+        <p>Nadat de gewenste modellen zijn gedownload, kunt u netwerktoegang volledig uitschakelen — bijvoorbeeld door wifi (of op de iPhone mobiele data) uit te zetten. Chat, toolaanroepen en geschiedenis blijven werken.</p>
       </section>
 
       <section class="card">
@@ -1197,12 +1201,12 @@
               </tr>
               <tr>
                 <td>Gedownloade modelgewichten</td>
-                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code></td>
+                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code> (iPhone)<br><code>~/.localllmclient/huggingface/models/{owner}/{repo}/</code> (Mac, in de home-map van de app-sandbox)</td>
                 <td>Openbare modelbestanden van de geselecteerde host. De aangeboden modellen zijn ongeveer 1,0 GB (LFM3 1.7B) en 1,2 GB (Bonsai 2 2B). De app vraagt het systeem deze map uit te sluiten van apparaatback-ups.</td>
               </tr>
               <tr>
                 <td>Diagnoselogboek</td>
-                <td><code>Documents/diagnostics.log</code></td>
+                <td><code>Documents/diagnostics.log</code> (iPhone)<br><code>~/Library/Application Support/PocketLLM/diagnostics.log</code> (Mac, in de container van de app)</td>
                 <td>Een begrensd bestand (512&nbsp;KB, daarna opnieuw begonnen) met timing- en geheugenmetrieken, de identificator van het actieve model en de thermische status, gebruikt om het beëindigen van de app en de streamingprestaties te diagnosticeren. Het bevat <strong>geen prompt- of antwoordtekst</strong> en blijft op uw apparaat, tenzij u ervoor kiest het te delen. De app vraagt het systeem dit bestand uit te sluiten van apparaatback-ups.</td>
               </tr>
               <tr>
@@ -1230,11 +1234,12 @@
         <h2 id="shared-nl">5.1 Gedeelde container met een begeleidende app</h2>
 
           <p>Pocket LLM Chat kan samenwerken met een begeleidende app van dezelfde ontwikkelaar, die apart op dezelfde iPhone is geïnstalleerd. De functie is optioneel en wordt alleen gebruikt wanneer u die activeert. Ze steunt op een App Group-container (<code>group.com.vega.personalassistant</code>) die alleen deze twee apps kunnen lezen.</p>
+          <p>Deze overdracht is alleen beschikbaar op de iPhone: de macOS-app heeft geen toegang tot de App Group en wisselt daarom geen verzoeken of notities uit met een companion-app op hetzelfde toestel. <code>pocketllm://compose</code> vult op de Mac nog steeds het invoerveld voor in.</p>
           <ul>
-            <li><strong>Een los verzoek beantwoorden.</strong> De begeleidende app schrijft een verzoek als JSON in die container en opent deze app. Het antwoord wordt hier op uw apparaat gegenereerd, in dezelfde container geschreven, en de begeleidende app wordt opnieuw geopend. Verzoek en antwoord worden verwijderd zodra ze zijn gelezen; restanten verdwijnen binnen 24 uur.</li>
+            <li><strong>Een los verzoek beantwoorden.</strong> De begeleidende app schrijft een verzoek als JSON in die container en opent deze app. Het antwoord wordt hier op uw apparaat gegenereerd, in dezelfde container geschreven, en de begeleidende app wordt opnieuw geopend. Verzoek en antwoord worden verwijderd zodra ze zijn gelezen; restanten verdwijnen binnen 24 uur. Een verzoek kan ook de laatste berichten van het gesprek van die begeleidende app bevatten (maximaal drie uitwisselingen), zodat een vervolgvraag begrijpelijk is; ze gelden alleen voor dat ene antwoord, worden nooit aan uw chatgeschiedenis hier toegevoegd en samen met het verzoek verwijderd.</li>
             <li><strong>Een gesprek versturen.</strong> <em>Send chat to the companion app</em> kopieert het huidige gesprek als notitie naar de container; de begeleidende app importeert die en verwijdert hem daarna.</li>
           </ul>
-          <p>Uit de gedeelde container wordt niets geüpload, een los verzoek wordt beantwoord zonder uw eigen chatgeschiedenis aan te raken, en als u geen van beide acties gebruikt, wordt daar geen bestand geschreven.</p>
+          <p>Uit de gedeelde container wordt niets geüpload. Een los verzoek leest of schrijft uw eigen chatgeschiedenis niet: de meegezonden eerdere berichten horen bij het gesprek van de begeleidende app en worden samen met het verzoek verwijderd. Als u geen van beide acties gebruikt, wordt daar geen bestand geschreven.</p>
       </section>
 
 <section class="card">
@@ -1295,7 +1300,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>Polityka prywatności</h1>
-        <p class="updated">Ostatnia aktualizacja: 26 listopada 2026 &middot; Obowiązuje od: 30 października 2026</p>
+        <p class="updated">Wersja 1.3.1 (build 3) &middot; Ostatnia aktualizacja: 7 grudnia 2026 &middot; Obowiązuje od: 7 grudnia 2026</p>
       </header>
 
       <div class="summary">
@@ -1305,7 +1310,7 @@
 
       <section class="card">
         <h2>1. Informacje ogólne</h2>
-        <p>Pocket LLM Chat (na ekranie głównym wyświetlana jako „Pocket LLM”; dawniej LocalLLMClient) to działający lokalnie asystent czatu z modelami językowymi na iPhone'a. Wnioskowanie modelu — obliczenie zamieniające Twój prompt w odpowiedź — odbywa się na Twoim urządzeniu za pomocą Apple MLX.</p>
+        <p>Pocket LLM Chat (wyświetlana jako „Pocket LLM”; dawniej LocalLLMClient) to działający lokalnie asystent czatu z modelami językowymi na iPhone'a (iOS 18 lub nowszy) oraz na Macu Apple Silicon (natywna aplikacja macOS, macOS 14 lub nowszy). Wnioskowanie modelu — obliczenie zamieniające Twój prompt w odpowiedź — odbywa się na Twoim urządzeniu za pomocą Apple MLX.</p>
         <p>Twoja prywatność jest dla nas najważniejsza. Niniejsza polityka wyjaśnia, jakie dane obsługuje aplikacja, co opuszcza Twoje urządzenie i co z nimi robimy.</p>
       </section>
 
@@ -1351,7 +1356,7 @@
           </table>
         </div>
 
-        <p>Pobieranie może kontynuować się po zamknięciu aplikacji, korzystając z mechanizmu transferu w tle systemu operacyjnego. Żadna inna aktywność sieciowa nie ma miejsca.</p>
+        <p>Pobieranie odbywa się, gdy aplikacja jest otwarta; zamknięcie aplikacji może je przerwać. Żadna inna aktywność sieciowa nie ma miejsca.</p>
 
         <h3>Co otrzymuje host modeli</h3>
         <p>Ponieważ aplikacja musi ustalić, co pobrać, żądanie musi zawierać:</p>
@@ -1372,7 +1377,7 @@
                 <p>Dołączone zdjęcia są odczytywane przez systemowy wybór zdjęć: aplikacja nie uzyskuje dostępu do biblioteki zdjęć, a obraz jest przetwarzany na Twoim urządzeniu.</p>
 
 <h3>Korzystanie offline</h3>
-        <p>Po pobraniu wybranych modeli możesz całkowicie wyłączyć dostęp do sieci — na przykład wyłączając Wi-Fi i transmisję danych komórkowych albo włączając tryb samolotowy. Czat, wywołania narzędzi i historia działają dalej.</p>
+        <p>Po pobraniu wybranych modeli możesz całkowicie wyłączyć dostęp do sieci — na przykład wyłączając Wi-Fi (a na iPhonie transmisję danych komórkowych). Czat, wywołania narzędzi i historia działają dalej.</p>
       </section>
 
       <section class="card">
@@ -1425,12 +1430,12 @@
               </tr>
               <tr>
                 <td>Pobrane wagi modeli</td>
-                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code></td>
+                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code> (iPhone)<br><code>~/.localllmclient/huggingface/models/{owner}/{repo}/</code> (Mac, w katalogu domowym piaskownicy aplikacji)</td>
                 <td>Publiczne pliki modeli pobrane z wybranego hosta. Oferowane modele mają około 1,0 GB (LFM3 1.7B) i 1,2 GB (Bonsai 2 2B). Aplikacja prosi system o wyłączenie tego katalogu z kopii zapasowych urządzenia.</td>
               </tr>
               <tr>
                 <td>Dziennik diagnostyczny</td>
-                <td><code>Documents/diagnostics.log</code></td>
+                <td><code>Documents/diagnostics.log</code> (iPhone)<br><code>~/Library/Application Support/PocketLLM/diagnostics.log</code> (Mac, w kontenerze aplikacji)</td>
                 <td>Plik o ograniczonym rozmiarze (512&nbsp;KB, potem tworzony od nowa) zawierający metryki czasu i pamięci, identyfikator aktywnego modelu oraz stan termiczny, używany do diagnozowania zakończenia działania aplikacji i wydajności strumieniowania. Nie zawiera <strong>tekstu promptów ani odpowiedzi</strong> i pozostaje na Twoim urządzeniu, chyba że zdecydujesz się go udostępnić. Aplikacja prosi system o wyłączenie tego pliku z kopii zapasowych urządzenia.</td>
               </tr>
               <tr>
@@ -1458,11 +1463,12 @@
         <h2 id="shared-pl">5.1 Wspólny kontener z aplikacją towarzyszącą</h2>
 
           <p>Pocket LLM Chat może współpracować z aplikacją towarzyszącą tego samego dewelopera, zainstalowaną osobno na tym samym iPhonie. Funkcja jest opcjonalna i uruchamia się tylko wtedy, gdy jej użyjesz. Wykorzystuje kontener App Group (<code>group.com.vega.personalassistant</code>), który mogą czytać wyłącznie te dwie aplikacje.</p>
+          <p>To przekazywanie działa tylko na iPhonie: aplikacja macOS nie ma dostępu do App Group, więc nie wymienia żądań ani notatek z aplikacją towarzyszącą na tym samym urządzeniu. Na Macu <code>pocketllm://compose</code> nadal wypełnia pole wpisywania.</p>
           <ul>
-            <li><strong>Odpowiadanie na pojedyncze żądanie.</strong> Aplikacja towarzysząca zapisuje żądanie w formacie JSON w tym kontenerze i otwiera tę aplikację. Odpowiedź powstaje tutaj, na Twoim urządzeniu, jest zapisywana w tym samym kontenerze, a aplikacja towarzysząca zostaje ponownie otwarta. Żądanie i odpowiedź są usuwane po odczytaniu, a pozostałości znikają w ciągu 24 godzin.</li>
+            <li><strong>Odpowiadanie na pojedyncze żądanie.</strong> Aplikacja towarzysząca zapisuje żądanie w formacie JSON w tym kontenerze i otwiera tę aplikację. Odpowiedź powstaje tutaj, na Twoim urządzeniu, jest zapisywana w tym samym kontenerze, a aplikacja towarzysząca zostaje ponownie otwarta. Żądanie i odpowiedź są usuwane po odczytaniu, a pozostałości znikają w ciągu 24 godzin. Żądanie może też zawierać ostatnie wiadomości rozmowy z aplikacji towarzyszącej (do trzech wymian), aby pytanie uzupełniające miało sens; służą one tylko tej jednej odpowiedzi, nigdy nie trafiają do Twojej historii czatu i są usuwane razem z żądaniem.</li>
             <li><strong>Wysyłanie rozmowy.</strong> <em>Send chat to the companion app</em> kopiuje bieżącą rozmowę do kontenera jako notatkę; aplikacja towarzysząca importuje ją, a następnie usuwa.</li>
           </ul>
-          <p>Z wspólnego kontenera nic nie jest wysyłane, pojedyncze żądanie jest obsługiwane bez ingerencji w Twoją historię czatu, a jeśli nie używasz żadnej z tych akcji, żaden plik tam nie powstaje.</p>
+          <p>Z wspólnego kontenera nic nie jest wysyłane. Pojedyncze żądanie nie czyta ani nie zapisuje Twojej historii czatu: dołączone wcześniejsze wiadomości należą do rozmowy aplikacji towarzyszącej i są usuwane razem z żądaniem. Jeśli nie używasz żadnej z tych akcji, żaden plik tam nie powstaje.</p>
       </section>
 
 <section class="card">
@@ -1523,7 +1529,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>Política de privacidad</h1>
-        <p class="updated">Última actualización: 26 de noviembre de 2026 &middot; Entrada en vigor: 30 de octubre de 2026</p>
+        <p class="updated">Versión 1.3.1 (compilación 3) &middot; Última actualización: 7 de diciembre de 2026 &middot; Entrada en vigor: 7 de diciembre de 2026</p>
       </header>
 
       <div class="summary">
@@ -1533,7 +1539,7 @@
 
       <section class="card">
         <h2>1. Descripción general</h2>
-        <p>Pocket LLM Chat (se muestra como «Pocket LLM» en la pantalla de inicio; anteriormente LocalLLMClient) es una aplicación de chat con LLM orientada a funcionar en el dispositivo, para iPhone. La inferencia del modelo —el cálculo que convierte tu instrucción en una respuesta— se ejecuta en tu dispositivo mediante Apple MLX.</p>
+        <p>Pocket LLM Chat (se muestra como «Pocket LLM»; anteriormente LocalLLMClient) es una aplicación de chat con LLM orientada a funcionar en el dispositivo, para iPhone (iOS 18 o posterior) y para Mac Apple Silicon (app macOS nativa, macOS 14 o posterior). La inferencia del modelo —el cálculo que convierte tu instrucción en una respuesta— se ejecuta en tu dispositivo mediante Apple MLX.</p>
         <p>Tu privacidad es nuestra máxima prioridad. Esta política explica qué datos gestiona la aplicación, qué sale de tu dispositivo y qué hacemos con ello.</p>
       </section>
 
@@ -1579,7 +1585,7 @@
           </table>
         </div>
 
-        <p>Las descargas pueden continuar después de salir de la aplicación, mediante el mecanismo de transferencia en segundo plano del sistema operativo. No se produce ninguna otra actividad de red.</p>
+        <p>Las descargas se realizan mientras la app está abierta; salir de la app puede interrumpirlas. No se produce ninguna otra actividad de red.</p>
 
         <h3>Qué recibe el servidor de modelos</h3>
         <p>Como la aplicación necesita saber qué descargar, la solicitud contiene necesariamente:</p>
@@ -1600,7 +1606,7 @@
                 <p>Las fotos adjuntas se leen con el selector de fotos del sistema: la aplicación no accede a tu fototeca y la imagen se procesa en tu dispositivo.</p>
 
 <h3>Uso sin conexión</h3>
-        <p>Una vez descargados los modelos que quieras usar, puedes desactivar por completo el acceso a la red; por ejemplo, apagando el wifi y los datos móviles o activando el modo avión. El chat, las llamadas a herramientas y el historial siguen funcionando.</p>
+        <p>Una vez descargados los modelos que quieras usar, puedes desactivar por completo el acceso a la red; por ejemplo, apagando el wifi (o los datos móviles en iPhone). El chat, las llamadas a herramientas y el historial siguen funcionando.</p>
       </section>
 
       <section class="card">
@@ -1653,12 +1659,12 @@
               </tr>
               <tr>
                 <td>Pesos de los modelos descargados</td>
-                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code></td>
+                <td><code>Documents/.localllmclient/huggingface/models/{owner}/{repo}/</code> (iPhone)<br><code>~/.localllmclient/huggingface/models/{owner}/{repo}/</code> (Mac, dentro del directorio personal del entorno aislado de la app)</td>
                 <td>Archivos de modelo públicos obtenidos del host seleccionado. Los modelos disponibles ocupan unos 1,0 GB (LFM3 1.7B) y 1,2 GB (Bonsai 2 2B). La aplicación pide al sistema que excluya esta carpeta de las copias de seguridad del dispositivo.</td>
               </tr>
               <tr>
                 <td>Registro de diagnóstico</td>
-                <td><code>Documents/diagnostics.log</code></td>
+                <td><code>Documents/diagnostics.log</code> (iPhone)<br><code>~/Library/Application Support/PocketLLM/diagnostics.log</code> (Mac, dentro del contenedor de la app)</td>
                 <td>Un archivo con tamaño limitado (512&nbsp;KB, después se reinicia) con métricas de tiempo y memoria, el identificador del modelo activo y el estado térmico, para diagnosticar la terminación de la aplicación y el rendimiento del streaming. No contiene <strong>texto de instrucciones ni de respuestas</strong> y permanece en tu dispositivo a menos que elijas compartirlo. La aplicación pide al sistema que excluya este archivo de las copias de seguridad del dispositivo.</td>
               </tr>
               <tr>
@@ -1686,11 +1692,12 @@
         <h2 id="shared-es">5.1 Contenedor compartido con una app complementaria</h2>
 
           <p>Pocket LLM Chat puede funcionar con una app complementaria del mismo desarrollador, instalada por separado en el mismo iPhone. La función es opcional y solo se usa cuando la activas. Se apoya en un contenedor de grupo (<code>group.com.vega.personalassistant</code>) que solo estas dos apps pueden leer.</p>
+          <p>Esta entrega solo está disponible en iPhone: la app de macOS no tiene acceso a App Group y, por tanto, no intercambia solicitudes ni notas con una app complementaria en el mismo dispositivo. En Mac, <code>pocketllm://compose</code> sigue rellenando el campo de entrada.</p>
           <ul>
-            <li><strong>Responder a una solicitud puntual.</strong> La app complementaria escribe una solicitud en JSON en ese contenedor y abre esta app. La respuesta se genera aquí, en tu dispositivo, se escribe en el mismo contenedor y se vuelve a abrir la app complementaria. La solicitud y la respuesta se eliminan en cuanto se leen, y lo que quede se borra en un plazo de 24 horas.</li>
+            <li><strong>Responder a una solicitud puntual.</strong> La app complementaria escribe una solicitud en JSON en ese contenedor y abre esta app. La respuesta se genera aquí, en tu dispositivo, se escribe en el mismo contenedor y se vuelve a abrir la app complementaria. La solicitud y la respuesta se eliminan en cuanto se leen, y lo que quede se borra en un plazo de 24 horas. Una solicitud también puede incluir los últimos mensajes de la conversación de esa app complementaria (hasta tres intercambios), para que una pregunta de seguimiento tenga sentido; se usan solo para esa respuesta, nunca se añaden a tu historial aquí y se eliminan junto con la solicitud.</li>
             <li><strong>Enviar una conversación.</strong> <em>Send chat to the companion app</em> copia la conversación actual al contenedor como nota; la app complementaria la importa y después la elimina.</li>
           </ul>
-          <p>Nada de lo que hay en el contenedor compartido se sube, una solicitud puntual se responde sin tocar tu historial de conversación, y si nunca usas ninguna de las dos acciones no se escribe allí ningún archivo.</p>
+          <p>Nada de lo que hay en el contenedor compartido se sube. Una solicitud puntual no lee ni escribe tu historial de conversación: los mensajes anteriores que incluye pertenecen a la conversación de la app complementaria y se descartan junto con la solicitud. Si nunca usas ninguna de las dos acciones, no se escribe allí ningún archivo.</p>
       </section>
 
 <section class="card">
