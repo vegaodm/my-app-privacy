@@ -156,7 +156,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>Privacy Policy</h1>
-        <p class="updated">Version 1.3.1 (build 3) &middot; Last updated: December 7, 2026 &middot; Effective date: December 7, 2026</p>
+        <p class="updated">Version 1.3.2 (build 6) &middot; Last updated: December 7, 2026 &middot; Effective date: December 7, 2026</p>
       </header>
 
       <div class="summary">
@@ -318,8 +318,8 @@
             <section class="card">
         <h2 id="shared-en">5.1 Shared Container With a Companion App</h2>
 
-          <p>Pocket LLM Chat can work with a companion app from the same developer, installed separately on the same iPhone. The feature is optional and is used only when you trigger it. It relies on an App Group container (<code>group.com.vega.personalassistant</code>) that only these two apps can read.</p>
-          <p>The hand-off is iPhone-only: the macOS app has no App Group access, so it does not exchange requests or notes with a companion app on the same device. <code>pocketllm://compose</code> still pre-fills the composer on Mac.</p>
+          <p>Pocket LLM Chat can work with a companion app from the same developer, installed separately on the same device (iPhone or Mac). The feature is optional and is used only when you trigger it. It relies on App Group containers that only these two apps can read: <code>group.com.vega.personalassistant</code> on iPhone and <code>mac.group.com.vega.personalassistant</code> on Mac.</p>
+          <p>The iPhone and Mac apps use the App Group for their own platform, so both can receive a one-off request from a companion app on the same device and write the reply back. <code>pocketllm://compose</code> still pre-fills the composer on both platforms.</p>
           <ul>
             <li><strong>Answering a one-off request.</strong> The companion app writes a request as JSON into that container and opens this app. The reply is generated here, on your device, written to the same container, and the companion app is reopened. The request and the reply are deleted as soon as they are read, and anything left behind is removed within 24 hours. A request may also carry the last few messages of that companion app's conversation (up to three exchanges), so a follow-up question makes sense; they are used for that one reply only, are never added to your chat history here, and are removed together with the request.</li>
             <li><strong>Sending a chat.</strong> <em>Send chat to the companion app</em> copies the current conversation into the container as a note; the companion app imports it and then deletes it.</li>
@@ -386,7 +386,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>Politique de confidentialité</h1>
-        <p class="updated">Version 1.3.1 (build 3) &middot; Dernière mise à jour : 7 décembre 2026 &middot; Date d'entrée en vigueur : 7 décembre 2026</p>
+        <p class="updated">Version 1.3.2 (build 6) &middot; Dernière mise à jour : 7 décembre 2026 &middot; Date d'entrée en vigueur : 7 décembre 2026</p>
       </header>
 
       <div class="summary">
@@ -548,8 +548,8 @@
             <section class="card">
         <h2 id="shared-fr">5.1 Conteneur partagé avec une app compagnon</h2>
 
-          <p>Pocket LLM Chat peut fonctionner avec une app compagnon du même développeur, installée séparément sur le même iPhone. La fonction est facultative et n&rsquo;est utilisée que si vous la déclenchez. Elle repose sur un conteneur de groupe (<code>group.com.vega.personalassistant</code>) que seules ces deux apps peuvent lire.</p>
-          <p>Cette remise est réservée à l&rsquo;iPhone : l&rsquo;application macOS n&rsquo;a pas accès au groupe d&rsquo;apps et n&rsquo;échange donc ni demandes ni notes avec une app compagnon sur le même appareil. Sur Mac, <code>pocketllm://compose</code> préremplit toujours le champ de saisie.</p>
+          <p>Pocket LLM Chat peut fonctionner avec une app compagnon du même développeur, installée séparément sur le même appareil (iPhone ou Mac). La fonction est facultative et n&rsquo;est utilisée que si vous la déclenchez. Elle repose sur des conteneurs de groupe que seules ces deux apps peuvent lire : <code>group.com.vega.personalassistant</code> sur iPhone et <code>mac.group.com.vega.personalassistant</code> sur Mac.</p>
+          <p>Les applications iPhone et Mac utilisent le groupe d&rsquo;apps de leur plateforme : toutes deux peuvent recevoir une demande ponctuelle d&rsquo;une app compagnon sur le même appareil et y déposer la réponse. <code>pocketllm://compose</code> préremplit toujours le champ de saisie sur les deux plateformes.</p>
           <ul>
             <li><strong>Répondre à une demande ponctuelle.</strong> L&rsquo;app compagnon écrit une demande au format JSON dans ce conteneur et ouvre cette app. La réponse est générée ici, sur votre appareil, écrite dans le même conteneur, puis l&rsquo;app compagnon est réouverte. La demande et la réponse sont supprimées dès leur lecture, et tout reste est effacé sous 24&nbsp;heures. Une demande peut aussi contenir les derniers messages de la conversation de cette app compagnon (jusqu&rsquo;à trois échanges), pour qu&rsquo;une question de suivi ait un sens&nbsp;; ils ne servent qu&rsquo;à cette réponse, ne sont jamais ajoutés à votre historique ici et sont supprimés avec la demande.</li>
             <li><strong>Envoyer une conversation.</strong> <em>Send chat to the companion app</em> copie la conversation en cours dans le conteneur sous forme de note&nbsp;; l&rsquo;app compagnon l&rsquo;importe puis la supprime.</li>
@@ -615,7 +615,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>プライバシーポリシー</h1>
-        <p class="updated">バージョン 1.3.1（build 3）&middot; 最終更新日：2026年12月7日 &middot; 発効日：2026年12月7日</p>
+        <p class="updated">バージョン 1.3.2（build 6）&middot; 最終更新日：2026年12月7日 &middot; 発効日：2026年12月7日</p>
       </header>
 
       <div class="summary">
@@ -776,8 +776,8 @@
             <section class="card">
         <h2 id="shared-ja">5.1 配套アプリとの共有コンテナ</h2>
 
-          <p>Pocket LLM Chat は、同じ開発者が提供する配套アプリ（同じ iPhone に別途インストール）と連携できます。この機能は任意で、あなたが操作したときだけ使われます。両方のアプリだけが読める App Group コンテナ（<code>group.com.vega.personalassistant</code>）を利用します。</p>
-          <p>この引き継ぎは iPhone のみです。macOS アプリには App Group へのアクセスがないため、同じ端末上のコンパニオンアプリとの間でリクエストやノートをやり取りしません。Mac でも <code>pocketllm://compose</code> は入力欄への事前入力に使えます。</p>
+          <p>Pocket LLM Chat は、同じ開発者が提供する配套アプリ（同じ端末（iPhone または Mac）に別途インストール）と連携できます。この機能は任意で、あなたが操作したときだけ使われます。両方のアプリだけが読める App Group コンテナ（iPhone は <code>group.com.vega.personalassistant</code>、Mac は <code>mac.group.com.vega.personalassistant</code>）を利用します。</p>
+          <p>iPhone と Mac のアプリはそれぞれのプラットフォームの App Group を使うため、どちらも同じ端末上のコンパニオンアプリから単発リクエストを受け取り、返答を書き戻せます。<code>pocketllm://compose</code> は両方のプラットフォームで入力欄への事前入力に使えます。</p>
           <ul>
             <li><strong>単発リクエストへの応答。</strong> 配套アプリが JSON のリクエストをこのコンテナに書き、本アプリを開きます。返答は本アプリが端末上で生成して同じコンテナに書き、配套アプリが再び開かれます。リクエストと返答は読み取られ次第削除され、残ったものも 24 時間以内に削除されます。リクエストには、配套アプリ側の会話の直近数件（最大 3 往復）が含まれることがあり、続きの質問が通じるようにします。これらはその 1 回の返答にのみ使われ、本アプリの会話履歴には書き込まれず、リクエストと一緒に削除されます。</li>
             <li><strong>会話の送信。</strong> <em>Send chat to the companion app</em> は現在の会話をノートとしてコンテナにコピーし、配套アプリが取り込んだあとに削除します。</li>
@@ -843,7 +843,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>Datenschutzerklärung</h1>
-        <p class="updated">Version 1.3.1 (Build 3) &middot; Zuletzt aktualisiert: 7. Dezember 2026 &middot; Gültig ab: 7. Dezember 2026</p>
+        <p class="updated">Version 1.3.2 (Build 6) &middot; Zuletzt aktualisiert: 7. Dezember 2026 &middot; Gültig ab: 7. Dezember 2026</p>
       </header>
 
       <div class="summary">
@@ -1005,8 +1005,8 @@
             <section class="card">
         <h2 id="shared-de">5.1 Gemeinsamer Container mit einer Begleit-App</h2>
 
-          <p>Pocket LLM Chat kann mit einer Begleit-App desselben Entwicklers zusammenarbeiten, die separat auf demselben iPhone installiert ist. Die Funktion ist optional und wird nur genutzt, wenn Sie sie auslösen. Sie beruht auf einem App-Group-Container (<code>group.com.vega.personalassistant</code>), den nur diese beiden Apps lesen können.</p>
-          <p>Die Übergabe gibt es nur auf dem iPhone: Die macOS-App hat keinen App-Group-Zugriff und tauscht daher keine Anfragen oder Notizen mit einer Companion-App auf demselben Gerät aus. <code>pocketllm://compose</code> füllt auf dem Mac weiterhin das Eingabefeld vor.</p>
+          <p>Pocket LLM Chat kann mit einer Begleit-App desselben Entwicklers zusammenarbeiten, die separat auf demselben Gerät (iPhone oder Mac) installiert ist. Die Funktion ist optional und wird nur genutzt, wenn Sie sie auslösen. Sie beruht auf App-Group-Containern, die nur diese beiden Apps lesen können: <code>group.com.vega.personalassistant</code> auf dem iPhone und <code>mac.group.com.vega.personalassistant</code> auf dem Mac.</p>
+          <p>Die iPhone- und die Mac-App nutzen jeweils die App Group ihrer Plattform: Beide können eine einzelne Anfrage einer Companion-App auf demselben Gerät empfangen und die Antwort zurückschreiben. <code>pocketllm://compose</code> füllt auf beiden Plattformen weiterhin das Eingabefeld vor.</p>
           <ul>
             <li><strong>Eine einzelne Anfrage beantworten.</strong> Die Begleit-App schreibt eine Anfrage als JSON in diesen Container und öffnet diese App. Die Antwort wird hier auf Ihrem Gerät erzeugt, in denselben Container geschrieben, und die Begleit-App wird erneut geöffnet. Anfrage und Antwort werden gelöscht, sobald sie gelesen sind; Reste werden binnen 24 Stunden entfernt. Eine Anfrage kann außerdem die letzten Nachrichten des Gesprächs aus der Begleit-App enthalten (bis zu drei Austausche), damit eine Anschlussfrage verständlich ist; sie gelten nur für diese eine Antwort, werden nie in Ihren Chatverlauf hier übernommen und zusammen mit der Anfrage gelöscht.</li>
             <li><strong>Ein Gespräch senden.</strong> <em>Send chat to the companion app</em> kopiert das aktuelle Gespräch als Notiz in den Container; die Begleit-App importiert sie und löscht sie anschließend.</li>
@@ -1072,7 +1072,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>Privacybeleid</h1>
-        <p class="updated">Versie 1.3.1 (build 3) &middot; Laatst bijgewerkt: 7 december 2026 &middot; Ingegaan op: 7 december 2026</p>
+        <p class="updated">Versie 1.3.2 (build 6) &middot; Laatst bijgewerkt: 7 december 2026 &middot; Ingegaan op: 7 december 2026</p>
       </header>
 
       <div class="summary">
@@ -1233,8 +1233,8 @@
             <section class="card">
         <h2 id="shared-nl">5.1 Gedeelde container met een begeleidende app</h2>
 
-          <p>Pocket LLM Chat kan samenwerken met een begeleidende app van dezelfde ontwikkelaar, die apart op dezelfde iPhone is geïnstalleerd. De functie is optioneel en wordt alleen gebruikt wanneer u die activeert. Ze steunt op een App Group-container (<code>group.com.vega.personalassistant</code>) die alleen deze twee apps kunnen lezen.</p>
-          <p>Deze overdracht is alleen beschikbaar op de iPhone: de macOS-app heeft geen toegang tot de App Group en wisselt daarom geen verzoeken of notities uit met een companion-app op hetzelfde toestel. <code>pocketllm://compose</code> vult op de Mac nog steeds het invoerveld voor in.</p>
+          <p>Pocket LLM Chat kan samenwerken met een begeleidende app van dezelfde ontwikkelaar, die apart op hetzelfde apparaat (iPhone of Mac) is geïnstalleerd. De functie is optioneel en wordt alleen gebruikt wanneer u die activeert. Ze steunt op App Group-containers die alleen deze twee apps kunnen lezen: <code>group.com.vega.personalassistant</code> op de iPhone en <code>mac.group.com.vega.personalassistant</code> op de Mac.</p>
+          <p>De iPhone- en de Mac-app gebruiken de App Group van hun eigen platform: beide kunnen een los verzoek van een begeleidende app op hetzelfde apparaat ontvangen en het antwoord terugschrijven. <code>pocketllm://compose</code> vult op beide platforms nog steeds het invoerveld voor in.</p>
           <ul>
             <li><strong>Een los verzoek beantwoorden.</strong> De begeleidende app schrijft een verzoek als JSON in die container en opent deze app. Het antwoord wordt hier op uw apparaat gegenereerd, in dezelfde container geschreven, en de begeleidende app wordt opnieuw geopend. Verzoek en antwoord worden verwijderd zodra ze zijn gelezen; restanten verdwijnen binnen 24 uur. Een verzoek kan ook de laatste berichten van het gesprek van die begeleidende app bevatten (maximaal drie uitwisselingen), zodat een vervolgvraag begrijpelijk is; ze gelden alleen voor dat ene antwoord, worden nooit aan uw chatgeschiedenis hier toegevoegd en samen met het verzoek verwijderd.</li>
             <li><strong>Een gesprek versturen.</strong> <em>Send chat to the companion app</em> kopieert het huidige gesprek als notitie naar de container; de begeleidende app importeert die en verwijdert hem daarna.</li>
@@ -1300,7 +1300,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>Polityka prywatności</h1>
-        <p class="updated">Wersja 1.3.1 (build 3) &middot; Ostatnia aktualizacja: 7 grudnia 2026 &middot; Obowiązuje od: 7 grudnia 2026</p>
+        <p class="updated">Wersja 1.3.2 (build 6) &middot; Ostatnia aktualizacja: 7 grudnia 2026 &middot; Obowiązuje od: 7 grudnia 2026</p>
       </header>
 
       <div class="summary">
@@ -1462,8 +1462,8 @@
             <section class="card">
         <h2 id="shared-pl">5.1 Wspólny kontener z aplikacją towarzyszącą</h2>
 
-          <p>Pocket LLM Chat może współpracować z aplikacją towarzyszącą tego samego dewelopera, zainstalowaną osobno na tym samym iPhonie. Funkcja jest opcjonalna i uruchamia się tylko wtedy, gdy jej użyjesz. Wykorzystuje kontener App Group (<code>group.com.vega.personalassistant</code>), który mogą czytać wyłącznie te dwie aplikacje.</p>
-          <p>To przekazywanie działa tylko na iPhonie: aplikacja macOS nie ma dostępu do App Group, więc nie wymienia żądań ani notatek z aplikacją towarzyszącą na tym samym urządzeniu. Na Macu <code>pocketllm://compose</code> nadal wypełnia pole wpisywania.</p>
+          <p>Pocket LLM Chat może współpracować z aplikacją towarzyszącą tego samego dewelopera, zainstalowaną osobno na tym samym urządzeniu (iPhonie lub Macu). Funkcja jest opcjonalna i uruchamia się tylko wtedy, gdy jej użyjesz. Wykorzystuje kontenery App Group, które mogą czytać wyłącznie te dwie aplikacje: <code>group.com.vega.personalassistant</code> na iPhone i <code>mac.group.com.vega.personalassistant</code> na Macu.</p>
+          <p>Aplikacje na iPhone i Mac używają App Group swojej platformy: obie mogą przyjąć pojedyncze żądanie od aplikacji towarzyszącej na tym samym urządzeniu i zapisać odpowiedź. <code>pocketllm://compose</code> nadal wypełnia pole wpisywania na obu platformach.</p>
           <ul>
             <li><strong>Odpowiadanie na pojedyncze żądanie.</strong> Aplikacja towarzysząca zapisuje żądanie w formacie JSON w tym kontenerze i otwiera tę aplikację. Odpowiedź powstaje tutaj, na Twoim urządzeniu, jest zapisywana w tym samym kontenerze, a aplikacja towarzysząca zostaje ponownie otwarta. Żądanie i odpowiedź są usuwane po odczytaniu, a pozostałości znikają w ciągu 24 godzin. Żądanie może też zawierać ostatnie wiadomości rozmowy z aplikacji towarzyszącej (do trzech wymian), aby pytanie uzupełniające miało sens; służą one tylko tej jednej odpowiedzi, nigdy nie trafiają do Twojej historii czatu i są usuwane razem z żądaniem.</li>
             <li><strong>Wysyłanie rozmowy.</strong> <em>Send chat to the companion app</em> kopiuje bieżącą rozmowę do kontenera jako notatkę; aplikacja towarzysząca importuje ją, a następnie usuwa.</li>
@@ -1529,7 +1529,7 @@
       <header>
         <div class="logo">Pocket LLM Chat</div>
         <h1>Política de privacidad</h1>
-        <p class="updated">Versión 1.3.1 (compilación 3) &middot; Última actualización: 7 de diciembre de 2026 &middot; Entrada en vigor: 7 de diciembre de 2026</p>
+        <p class="updated">Versión 1.3.2 (compilación 6) &middot; Última actualización: 7 de diciembre de 2026 &middot; Entrada en vigor: 7 de diciembre de 2026</p>
       </header>
 
       <div class="summary">
@@ -1691,8 +1691,8 @@
             <section class="card">
         <h2 id="shared-es">5.1 Contenedor compartido con una app complementaria</h2>
 
-          <p>Pocket LLM Chat puede funcionar con una app complementaria del mismo desarrollador, instalada por separado en el mismo iPhone. La función es opcional y solo se usa cuando la activas. Se apoya en un contenedor de grupo (<code>group.com.vega.personalassistant</code>) que solo estas dos apps pueden leer.</p>
-          <p>Esta entrega solo está disponible en iPhone: la app de macOS no tiene acceso a App Group y, por tanto, no intercambia solicitudes ni notas con una app complementaria en el mismo dispositivo. En Mac, <code>pocketllm://compose</code> sigue rellenando el campo de entrada.</p>
+          <p>Pocket LLM Chat puede funcionar con una app complementaria del mismo desarrollador, instalada por separado en el mismo dispositivo (iPhone o Mac). La función es opcional y solo se usa cuando la activas. Se apoya en contenedores de grupo que solo estas dos apps pueden leer: <code>group.com.vega.personalassistant</code> en el iPhone y <code>mac.group.com.vega.personalassistant</code> en el Mac.</p>
+          <p>Las apps de iPhone y Mac usan el App Group de su propia plataforma: ambas pueden recibir una solicitud puntual de una app complementaria en el mismo dispositivo y escribir la respuesta. <code>pocketllm://compose</code> sigue rellenando el campo de entrada en ambas plataformas.</p>
           <ul>
             <li><strong>Responder a una solicitud puntual.</strong> La app complementaria escribe una solicitud en JSON en ese contenedor y abre esta app. La respuesta se genera aquí, en tu dispositivo, se escribe en el mismo contenedor y se vuelve a abrir la app complementaria. La solicitud y la respuesta se eliminan en cuanto se leen, y lo que quede se borra en un plazo de 24 horas. Una solicitud también puede incluir los últimos mensajes de la conversación de esa app complementaria (hasta tres intercambios), para que una pregunta de seguimiento tenga sentido; se usan solo para esa respuesta, nunca se añaden a tu historial aquí y se eliminan junto con la solicitud.</li>
             <li><strong>Enviar una conversación.</strong> <em>Send chat to the companion app</em> copia la conversación actual al contenedor como nota; la app complementaria la importa y después la elimina.</li>
